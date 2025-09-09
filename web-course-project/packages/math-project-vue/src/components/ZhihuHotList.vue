@@ -23,8 +23,10 @@ const toggleHot = (id: number) => {
 <template>
   <div>{{list}}</div>
 </template> -->
+<!-- src/components/ZhihuHotList.vue -->
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
+import ThemeSwitcher from './ThemeSwitcher.vue';
 
 const list = ref<ZhiHuHot[]>([]);
 
@@ -46,41 +48,49 @@ const toggleHot = (id: number) => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50 p-4 md:p-8">
+  <div class="min-h-screen bg-light-background dark:bg-dark-background p-4 md:p-8">
+    <!-- 主题切换器 -->
+    <div class="max-w-4xl mx-auto mb-6">
+      <ThemeSwitcher />
+    </div>
+    
     <!-- 加载状态 -->
     <div v-if="list.length === 0" class="flex justify-center items-center h-40">
-      <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+      <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
     </div>
     
     <!-- 热榜列表 -->
     <div v-else class="max-w-4xl mx-auto">
-      <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 flex items-center">
-        <span class="inline-block w-3 h-8 bg-red-500 mr-3"></span>
+      <h1 class="text-2xl md:text-3xl font-bold text-light-text dark:text-dark-text mb-6 flex items-center">
+        <span class="inline-block w-3 h-8 bg-primary mr-3"></span>
         知乎热榜
       </h1>
       
-      <div class="bg-white rounded-xl shadow-sm overflow-hidden">
-        <ul class="divide-y divide-gray-100">
+      <div class="bg-light-card dark:bg-dark-card rounded-xl shadow-sm overflow-hidden">
+        <ul class="divide-y divide-light-border dark:divide-dark-border">
           <li 
             v-for="(item, index) in list" 
             :key="item.id" 
-            class="px-4 py-3 md:px-6 md:py-4 hover:bg-gray-50 transition-colors duration-150 cursor-pointer"
+            class="px-4 py-3 md:px-6 md:py-4 hover:bg-light-hover dark:hover:bg-dark-hover transition-colors duration-150 cursor-pointer"
             @click="toggleHot(item.target.id)"
           >
             <div class="flex items-center space-x-3">
               <!-- 排名数字 -->
-              <div class="flex-shrink-0 w-6 h-6 bg-red-500 text-white rounded flex items-center justify-center text-sm font-bold">
+              <div 
+                class="flex-shrink-0 w-6 h-6 text-white rounded flex items-center justify-center text-sm font-bold"
+                :class="index < 3 ? 'bg-primary' : 'bg-light-border dark:bg-dark-border text-light-text dark:text-dark-text'"
+              >
                 {{ index + 1 }}
               </div>
               
               <!-- 热榜内容 -->
               <div class="flex-grow min-w-0">
-                <h3 class="text-gray-800 font-medium mb-1 line-clamp-2 hover:text-blue-500 transition-colors">
+                <h3 class="text-light-text dark:text-dark-text font-medium mb-1 line-clamp-2 hover:text-primary transition-colors">
                   {{ item.target.title }}
                 </h3>
                 
                 <!-- 问题元信息 -->
-                <div class="text-xs text-gray-500 flex items-center space-x-2 mt-1">
+                <div class="text-xs text-light-textSecondary dark:text-dark-textSecondary flex items-center space-x-2 mt-1">
                   <span>{{ item.target.answer_count }}回答</span>
                   <span>·</span>
                   <span>{{ item.target.comment_count }}评论</span>
@@ -116,7 +126,7 @@ const toggleHot = (id: number) => {
       </div>
       
       <!-- 底部信息 -->
-      <div class="mt-4 text-center text-xs text-gray-400">
+      <div class="mt-4 text-center text-xs text-light-textSecondary dark:text-dark-textSecondary">
         数据来源：知乎热榜 · 最后更新：{{ new Date().toLocaleTimeString() }}
       </div>
     </div>
